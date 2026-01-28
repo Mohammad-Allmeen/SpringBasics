@@ -1,0 +1,29 @@
+<beans
+        xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--scope define and controls the object creation is the scope is singleton it will create only one
+     object for every getBeans but if scope is prototype it will create different object for every .getbeans method
+     -->
+
+    <!--    id= "alien" class="com.allmeen.Alien" scope="prototype">-->
+    <bean
+            id= "alien" class="com.allmeen.Alien" autowire="byType">   <!-- autowire is used to connect to reference means it connects the class Alien and Laptop even when the property tag is commented-->
+        <property name = "age" value ="21"></property>
+        <!--the above part is for the assigning the value to the primitive variable and below one is the assigning to the reference-->
+<!--        <property name = "com" ref ="com"></property> -->
+
+<!-- Process to assign values of the constructor sequence can be any as index is provided -->
+        <constructor-arg index="0" value="Allmeen"></constructor-arg>
+        <constructor-arg index="1" value="24"></constructor-arg>
+        <constructor-arg index="2" ref="com1"></constructor-arg>
+
+    </bean>
+
+    <bean
+        id= "com1" class="com.allmeen.Laptop" primary="true"> <!--primary configuration can be used when user want keeps one as primary and other as backup-->
+    </bean>
+    <bean id="com2" class="com.allmeen.Desktop" lazy-init="true"></bean>  <!--lazy init means that when the object is used or user wants then only its created otherwise its not-->
+</beans>
